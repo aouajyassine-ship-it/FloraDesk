@@ -1,13 +1,488 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>floradesk</title>
-  </head>
-  <body>
-    <div id="app"></div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk — Le jardin sous contrôle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body class="bg-[#F4F0E6] text-[#183D32] font-['DM_Sans']">
+
+    <!-- TOP NAVIGATION -->
+    <header class="px-5 md:px-10 py-5 border-b border-[#183D32]/15">
+        <div class="max-w-[1450px] mx-auto flex flex-wrap items-center justify-between gap-5">
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#183D32] text-[#D6E58A] rounded-full flex items-center justify-center text-xl">
+                    ✳
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight">FloraDesk<span class="text-[#8B9C55]">.</span></h1>
+                    <p class="text-[9px] uppercase tracking-[3px] text-[#789084]">Greenhouse management</p>
+                </div>
+            </a>
+            <nav class="flex items-center gap-6 text-sm font-semibold">
+                <a href="#home" class="border-b-2 border-[#183D32] pb-1">Vue générale</a>
+                <a href="#Catalogue" class="text-[#789084] hover:text-[#183D32]">Collection</a>
+                <a href="#weather" class="text-[#789084] hover:text-[#183D32]">Climat</a>
+            </nav>
+            <div class="hidden md:flex items-center gap-2 text-xs text-[#789084]">
+        </div>
+    </header>
+    <main id="home" class="max-w-[1450px] mx-auto px-5 md:px-10 py-8 md:py-12">
+        <!--HERO-->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
+            <div class="lg:col-span-7">
+                <p class="text-xs uppercase tracking-[4px] text-[#8B9C55] font-bold mb-5">
+                    <span class="mr-2"></span> Votre espace végétal
+                </p>
+                <h2 class="font-['Playfair_Display'] text-5xl sm:text-6xl md:text-7xl leading-[1.08] font-semibold max-w-3xl">
+                    Cultivez vos idées<span class="text-[#9AAC64] italic">.</span>
+                    <br>
+                    Gérez votre <span class="italic">jardin.</span>
+                </h2>
+                <p class="text-[#718276] leading-7 max-w-lg mt-6 text-sm md:text-base">
+                    Une vision claire de votre pépinière. Suivez vos plantes,
+                    surveillez vos stocks et adaptez vos soins aux conditions météo.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="#inventory"
+                       class="bg-[#183D32] text-[#F4F0E6] px-6 py-4 rounded-full text-sm font-semibold hover:bg-[#285847] transition">
+                        Explorer la collection ↗
+                    </a>
+                    <div class="flex items-center gap-3 px-3">
+                        <span class="text-2xl text-[#8B9C55]">✳</span>
+                        <span class="text-xs text-[#718276]">Une pépinière<br>mieux organisée</span>
+                    </div>
+                </div>
+            </div>
+            <!-- HERO IMAGE -->
+            <div class="lg:col-span-5 relative">
+                <div class="rounded-[45%_45%_12px_12px] overflow-hidden h-[340px] md:h-[430px] bg-[#DCE3CB]">
+                    <img
+                        src="/images/Taken by me.jpg"
+                        alt="Plante Monstera dans une pépinière"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+        </section>
+        <!-- STATISTICS -->
+        <section class="border-y border-[#183D32]/20 py-7 mb-14">
+
+            <div class="flex flex-col sm:flex-row justify-between gap-6 mb-6">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[3px] text-[#8B9C55] font-bold">
+                         Vue d'ensemble
+                    </p>
+                    <h2 class="font-['Playfair_Display'] text-2xl mt-2">
+                        Les chiffres de votre pépinière
+                    </h2>
+                </div>
+
+                <p class="text-xs text-[#8A958B] self-end">
+                    INDICATEURS DE STOCK
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <article class="border-l-2 border-[#A7B77A] pl-5">
+                    <p class="text-xs text-[#718276]">Références végétales</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <h3 id="totalPlants" class="text-5xl font-extrabold tracking-tight">--</h3>
+                        <span class="text-xs text-[#8B9C55]">espèces</span>
+                    </div>
+                </article>
+                <article class="border-l-2 border-[#A7B77A] pl-5">
+                    <p class="text-xs text-[#718276]">Quantité disponible</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <h3 id="totalQuantity" class="text-5xl font-extrabold tracking-tight">--</h3>
+                        <span class="text-xs text-[#8B9C55]">unités</span>
+                    </div>
+                </article>
+                <article class="border-l-2 border-[#A7B77A] pl-5">
+                    <p class="text-xs text-[#718276]">Valeur du stock</p>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <h3 id="totalValue" class="text-4xl font-extrabold tracking-tight">--</h3>
+                        <span class="text-xs text-[#8B9C55]">DH</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- WEATHER -->
+        <section id="weather" class="bg-[#183D32] text-[#F4F0E6] rounded-[28px] overflow-hidden mb-16">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                <div class="lg:col-span-7 p-7 md:p-10">
+
+                    <p class="text-[10px] uppercase tracking-[4px] text-[#D6E58A] mb-5">
+                         Conditions naturelles
+                    </p>
+
+                    <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl">
+                        Le climat du jour<span class="text-[#D6E58A]">.</span>
+                    </h2>
+
+                    <p class="text-sm text-[#B7C8B8] mt-4 max-w-md leading-6">
+                        Consultez les conditions météo de votre ville
+                        pour mieux adapter l'arrosage de vos plantes.
+                    </p>
+
+                    <form id="weatherForm" class="mt-8 flex flex-col sm:flex-row gap-3">
+
+                        <label for="cityInput" class="sr-only">Nom de la ville</label>
+
+                        <input
+                            id="cityInput"
+                            type="text"
+                            placeholder="Entrez une ville..."
+                            class="bg-[#F4F0E6] text-[#183D32] px-5 py-4 rounded-xl outline-none flex-1 min-w-0 placeholder:text-[#8A958B]"
+                        >
+
+                        <button
+                            id="weatherSearchBtn"
+                            type="submit"
+                            class="bg-[#D6E58A] text-[#183D32] px-6 py-4 rounded-xl font-bold text-sm hover:bg-white transition">
+                            Vérifier ↗
+                        </button>
+
+                    </form>
+
+                    <p id="weatherError" role="alert" class="text-sm text-red-200 mt-3"></p>
+
+                </div>
+
+                <!-- WEATHER DATA -->
+                <div class="lg:col-span-5 bg-[#254F40] p-7 md:p-10 flex flex-col justify-center">
+
+                    <div class="flex justify-between items-center">
+                        <p class="text-[10px] uppercase tracking-[3px] text-[#B7C8B8]">
+                            Météo actuelle
+                        </p>
+                        <span class="text-[#D6E58A]">● LIVE</span>
+                    </div>
+
+                    <p id="weatherCity" class="text-sm text-[#B7C8B8] mt-6">
+                        Sélectionnez une ville
+                    </p>
+
+                    <div class="flex items-center gap-5 mt-2">
+
+                        <span id="weatherIcon" class="text-6xl">☀️</span>
+
+                        <div>
+                            <h3 id="weatherTemperature" class="text-6xl font-extrabold tracking-tighter">
+                                --°
+                            </h3>
+                            <p id="weatherDescription" class="text-xs text-[#B7C8B8]">
+                                En attente des données
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-white/15">
+
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-[#B7C8B8]">Vent</p>
+                            <p id="weatherWind" class="text-xl font-bold mt-2">-- km/h</p>
+                        </div>
+
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-[#B7C8B8]">Précipitations</p>
+                            <p id="weatherRain" class="text-xl font-bold mt-2">-- mm</p>
+                        </div>
+
+                    </div>
+
+                    <div id="wateringAdvice" class="bg-[#D6E58A] text-[#183D32] p-4 rounded-xl mt-7 text-sm">
+                        ✳ Les conseils d'arrosage apparaîtront ici.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Catalogue -->
+        <section id="Catalogue" class="mb-16">
+
+            <div class="flex flex-col md:flex-row justify-between md:items-end gap-5 mb-8">
+
+                <div>
+                    <p class="text-[10px] uppercase tracking-[4px] text-[#8B9C55] font-bold">
+                         Catalogue
+                    </p>
+
+                    <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl mt-3">
+                        La collection<span class="italic text-[#8B9C55]">.</span>
+                    </h2>
+
+                    <p class="text-sm text-[#718276] mt-3">
+                        Chaque plante a sa place dans votre univers.
+                    </p>
+                </div>
+
+                <button
+                    id="openAddModal"
+                    type="button"
+                    class="bg-[#D6E58A] text-[#183D32] px-6 py-4 rounded-full text-sm font-bold hover:bg-[#C4D475] transition">
+                    + Ajouter une plante
+                </button>
+
+            </div>
+
+
+            <!-- FILTER BAR -->
+            <div class="bg-[#EAE5D8] rounded-2xl p-4 mb-8">
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                    <div>
+                        <label for="searchInput" class="block text-[10px] uppercase tracking-widest text-[#718276] font-bold mb-2">
+                            Recherche
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Nom de la plante..."
+                            class="w-full bg-[#F9F7F0] border border-[#D9D5C9] rounded-xl px-4 py-3 text-sm outline-none focus:border-[#8B9C55]"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="categoryFilter" class="block text-[10px] uppercase tracking-widest text-[#718276] font-bold mb-2">
+                            Catégorie
+                        </label>
+
+                        <select id="categoryFilter"
+                            class="w-full bg-[#F9F7F0] border border-[#D9D5C9] rounded-xl px-4 py-3 text-sm outline-none">
+
+                            <option value="all">Toutes les catégories</option>
+                            <option value="Intérieur">Intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Fleur">Fleur</option>
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="sortSelect" class="block text-[10px] uppercase tracking-widest text-[#718276] font-bold mb-2">
+                            Classement
+                        </label>
+
+                        <select id="sortSelect"
+                            class="w-full bg-[#F9F7F0] border border-[#D9D5C9] rounded-xl px-4 py-3 text-sm outline-none">
+
+                            <option value="default">Ordre par défaut</option>
+                            <option value="name-asc">Nom : A à Z</option>
+                            <option value="name-desc">Nom : Z à A</option>
+                            <option value="price-asc">Prix croissant</option>
+                            <option value="price-desc">Prix décroissant</option>
+                            <option value="quantity-asc">Stock croissant</option>
+                            <option value="quantity-desc">Stock décroissant</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COLLECTION HEADER -->
+            <div class="flex justify-between items-center border-b border-[#183D32]/20 pb-4 mb-6">
+
+                <p class="text-xs uppercase tracking-widest font-bold">
+                    Inventaire végétal
+                </p>
+
+                <p class="text-xs text-[#718276]">
+                    <span id="plantsCount">--</span> résultats
+                </p>
+
+            </div>
+
+
+            <!-- PLANT CARDS -->
+            <div
+                id="plantsContainer"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- JavaScript will generate plants here -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <div id="emptyState" class="hidden py-20 text-center">
+
+                <div class="text-5xl mb-4">🪴</div>
+
+                <h3 class="font-['Playfair_Display'] text-2xl">
+                    Aucune plante trouvée
+                </h3>
+
+                <p class="text-sm text-[#718276] mt-2">
+                    Essayez une autre recherche ou catégorie.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="border-t border-[#183D32]/20 pt-8 pb-5">
+
+            <div class="flex flex-col sm:flex-row justify-between gap-5">
+
+                <div>
+                    <h2 class="font-extrabold text-xl">FloraDesk<span class="text-[#8B9C55]">.</span></h2>
+                    <p class="text-xs text-[#718276] mt-2">
+                        Cultiver, organiser, faire grandir.
+                    </p>
+                </div>
+
+                <p class="text-xs text-[#718276] self-end">
+                    © 2026 FloraDesk — Tous droits réservés.
+                </p>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ADD / EDIT MODAL -->
+    <div id="plantModal"
+        class="hidden fixed inset-0 z-50 bg-[#183D32]/70 p-4 items-center justify-center">
+
+        <div class="bg-[#F4F0E6] w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 md:p-8">
+
+            <div class="flex justify-between items-start mb-7">
+
+                <div>
+                    <p class="text-[10px] uppercase tracking-[3px] text-[#8B9C55] font-bold">
+                        FloraDesk / Catalogue
+                    </p>
+
+                    <h2 id="modalTitle" class="font-['Playfair_Display'] text-3xl mt-2">
+                        Ajouter une plante
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    aria-label="Fermer"
+                    class="w-10 h-10 rounded-full bg-[#EAE5D8] hover:bg-[#DCD7C9]">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <form id="plantForm" class="space-y-5">
+
+                <input type="hidden" id="plantId">
+
+                <div>
+                    <label for="plantName" class="block text-sm font-bold mb-2">Nom de la plante</label>
+                    <input type="text" id="plantName" required placeholder="Ex: Menthe verte"
+                        class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none focus:border-[#8B9C55]">
+                    <p id="nameError" class="text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <div>
+                    <label for="scientificName" class="block text-sm font-bold mb-2">Nom scientifique</label>
+                    <input type="text" id="scientificName" placeholder="Ex: Mentha spicata"
+                        class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none focus:border-[#8B9C55]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div>
+                        <label for="plantCategory" class="block text-sm font-bold mb-2">Catégorie</label>
+                        <select id="plantCategory" required
+                            class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
+                            <option value="">Choisir</option>
+                            <option value="Intérieur">Intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Fleur">Fleur</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="plantExposure" class="block text-sm font-bold mb-2">Exposition</label>
+                        <select id="plantExposure" required
+                            class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
+                            <option value="">Choisir</option>
+                            <option value="Soleil">Soleil</option>
+                            <option value="Mi-ombre">Mi-ombre</option>
+                            <option value="Ombre">Ombre</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div>
+                        <label for="plantQuantity" class="block text-sm font-bold mb-2">Quantité</label>
+                        <input type="number" id="plantQuantity" min="0" step="1" required placeholder="10"
+                            class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
+                        <p id="quantityError" class="text-xs text-red-600 mt-1"></p>
+                    </div>
+
+                    <div>
+                        <label for="plantPrice" class="block text-sm font-bold mb-2">Prix unitaire (DH)</label>
+                        <input type="number" id="plantPrice" min="0.01" step="0.01" required placeholder="15"
+                            class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
+                        <p id="priceError" class="text-xs text-red-600 mt-1"></p>
+                    </div>
+
+                </div>
+
+                <div>
+                    <label for="plantImage" class="block text-sm font-bold mb-2">URL de l'image (optionnel)</label>
+                    <input type="url" id="plantImage" placeholder="https://..."
+                        class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-3">
+
+                    <button type="button" id="cancelModal"
+                        class="flex-1 border border-[#183D32]/20 rounded-full py-4 font-bold text-sm hover:bg-[#EAE5D8]">
+                        Annuler
+                    </button>
+
+                    <button type="submit" id="savePlant"
+                        class="flex-1 bg-[#183D32] text-white rounded-full py-4 font-bold text-sm hover:bg-[#285847]">
+                        Enregistrer la plante
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
     <script type="module" src="/src/main.js"></script>
-  </body>
+
+</body>
 </html>
