@@ -1,6 +1,11 @@
 import './style.css'
 
 const plantsContainer = document.getElementById('plantsContainer')
+const plantForm = document.getElementById('plantForm')
+const openAddModal = document.getElementById('openAddModal')
+const plantModal = document.getElementById('plantModal')
+const closeModal = document.getElementById('closeModal')
+const cancelModal = document.getElementById('cancelModal')
 
 let plants =[]
 
@@ -64,4 +69,48 @@ function displayPlants() {
     }
 }
 loadPlants()
+
+openAddModal.addEventListener("click", function() {
+    plantModal.classList.remove('hidden')
+    plantModal.classList.add('flex')
+})
+
+closeModal.addEventListener("click", function() {
+    plantModal.classList.add("hidden")
+    plantModal.classList.remove("flex")
+})
+
+cancelModal.addEventListener('click', function() {
+    plantModal.classList.add('hidden')
+    plantModal.classList.remove('flex')
+})
+
+plantForm.addEventListener("submit", function(event) {
+    event.preventDefault()
+const name = document.getElementById("plantName").value
+const scientificName = document.getElementById("scientificName").value
+const category = document.getElementById("plantCategory").value
+const exposure = document.getElementById('plantExposure').value
+const quantity = Number(document.getElementById('plantQuantity').value)
+const price = Number(document.getElementById('plantPrice').value)
+const image = document.getElementById('plantImage').value
+const newPlant = {
+    id: Date.now(),
+    nom: name,
+    nomScientifique: scientificName,
+    categorie: category,
+    exposition: exposure,
+    quantite: quantity,
+    prix: price,
+    image: image
+}
+
+plants.push(newPlant)
+displayPlants()
+plantForm.reset()
+
+plantModal.classList.add('hidden')
+plantModal.classList.remove('flex')
+
+})
 
