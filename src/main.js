@@ -113,6 +113,9 @@ plantForm.reset()
 plantModal.classList.add('hidden')
 plantModal.classList.remove('flex')
 successMessage.classList.remove('hidden')
+setTimeout(function() {
+    successMessage.classList.add('hidden')
+}, 3000)
 
 })
 
