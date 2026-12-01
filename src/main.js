@@ -94,6 +94,7 @@ const exposure = document.getElementById('plantExposure').value
 const quantity = Number(document.getElementById('plantQuantity').value)
 const price = Number(document.getElementById('plantPrice').value)
 const image = document.getElementById('plantImage').value
+const successMessage = document.getElementById('successMessage')
 const newPlant = {
     id: Date.now(),
     nom: name,
@@ -111,6 +112,7 @@ plantForm.reset()
 
 plantModal.classList.add('hidden')
 plantModal.classList.remove('flex')
+successMessage.classList.remove('hidden')
 
 })
 
