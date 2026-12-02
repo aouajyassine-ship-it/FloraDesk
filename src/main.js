@@ -7,6 +7,9 @@ const openAddModal = document.getElementById('openAddModal')
 const plantModal = document.getElementById('plantModal')
 const closeModal = document.getElementById('closeModal')
 const cancelModal = document.getElementById('cancelModal')
+const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/
+const quantityRegex = /^\d+$/
+const priceRegex = /^\d+(\.\d+)?$/
 
 let plants = []
 
@@ -102,21 +105,29 @@ plantForm.addEventListener("submit", function(event) {
     const priceError = document.getElementById("priceError")
 
     if (name.trim() === "") {
-        nameError.textContent = "Veuillez saisir le nom de la plante"
-        nameError.classList.remove("hidden")
-        return
+    nameError.textContent = "Veuillez saisir le nom de la plante"
+    nameError.classList.remove("hidden")
+    return
+    } else if (!nameRegex.test(name)) {
+    nameError.textContent = "Le nom doit contenir uniquement des lettres"
+    nameError.classList.remove("hidden")
+    return
     } else {
-        nameError.textContent = ""
-        nameError.classList.add("hidden")
+    nameError.textContent = ""
+    nameError.classList.add("hidden")
     }
 
     if (scientificName === "") {
-        scientificNameError.textContent = "Veuillez saisir le nom scientifique de la plante"
-        scientificNameError.classList.remove("hidden")
-        return
+    scientificNameError.textContent = "Veuillez saisir le nom scientifique de la plante"
+    scientificNameError.classList.remove("hidden")
+    return
+    } else if (!nameRegex.test(scientificName)) {
+    scientificNameError.textContent = "Le nom scientifique doit contenir uniquement des lettres"
+    scientificNameError.classList.remove("hidden")
+    return
     } else {
-        scientificNameError.textContent = ""
-        scientificNameError.classList.add("hidden")
+    scientificNameError.textContent = ""
+    scientificNameError.classList.add("hidden")
     }
 
     if (category === "") {
@@ -137,22 +148,22 @@ plantForm.addEventListener("submit", function(event) {
         plantExposureErorr.classList.add("hidden")
     }
 
-    if (quantityValue === "" || !Number.isInteger(quantity)) {
-        quantityError.textContent = "Veuillez saisir une quantité sous forme d'un nombre entier"
-        quantityError.classList.remove("hidden")
-        return
+    if (quantityValue === "" || !quantityRegex.test(quantityValue)) {
+    quantityError.textContent = "Veuillez saisir une quantité sous forme d'un nombre entier"
+    quantityError.classList.remove("hidden")
+    return
     } else {
-        quantityError.textContent = ""
-        quantityError.classList.add("hidden")
+    quantityError.textContent = ""
+    quantityError.classList.add("hidden")
     }
 
-    if (priceValue === "" || isNaN(price) || price <= 0) {
-        priceError.textContent = "Veuillez saisir un prix supérieur à 0"
-        priceError.classList.remove("hidden")
-        return
+    if (priceValue === "" || !priceRegex.test(priceValue) || price <= 0) {
+    priceError.textContent = "Veuillez saisir un prix supérieur à 0"
+    priceError.classList.remove("hidden")
+    return
     } else {
-        priceError.textContent = ""
-        priceError.classList.add("hidden")
+    priceError.textContent = ""
+    priceError.classList.add("hidden")
     }
 
     const newPlant = {
