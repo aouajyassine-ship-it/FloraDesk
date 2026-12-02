@@ -1,3 +1,4 @@
+
 import './style.css'
 
 const plantsContainer = document.getElementById('plantsContainer')
@@ -7,22 +8,17 @@ const plantModal = document.getElementById('plantModal')
 const closeModal = document.getElementById('closeModal')
 const cancelModal = document.getElementById('cancelModal')
 
-let plants =[]
+let plants = []
 
 async function loadPlants() {
     try {
         const response = await fetch('/plants.json')
-
         if (!response.ok) {
             throw new Error("Erreur de chargement")
         }
-
         const data = await response.json()
-
         plants = data
-
         displayPlants()
-
     } catch(error) {
         console.log(error)
     }
@@ -57,7 +53,7 @@ function displayPlants() {
 
         const price = document.createElement('p')
         price.textContent = 'Prix : ' + plants[i].prix + ' DH'
-        
+
         card.appendChild(image)
         card.appendChild(name)
         card.appendChild(scientificName)
@@ -68,8 +64,8 @@ function displayPlants() {
         plantsContainer.appendChild(card)
     }
 }
-loadPlants()
 
+loadPlants()
 openAddModal.addEventListener("click", function() {
     plantModal.classList.remove('hidden')
     plantModal.classList.add('flex')
@@ -87,35 +83,97 @@ cancelModal.addEventListener('click', function() {
 
 plantForm.addEventListener("submit", function(event) {
     event.preventDefault()
-const name = document.getElementById("plantName").value
-const scientificName = document.getElementById("scientificName").value
-const category = document.getElementById("plantCategory").value
-const exposure = document.getElementById('plantExposure').value
-const quantity = Number(document.getElementById('plantQuantity').value)
-const price = Number(document.getElementById('plantPrice').value)
-const image = document.getElementById('plantImage').value
-const successMessage = document.getElementById('successMessage')
-const newPlant = {
-    id: Date.now(),
-    nom: name,
-    nomScientifique: scientificName,
-    categorie: category,
-    exposition: exposure,
-    quantite: quantity,
-    prix: price,
-    image: image
-}
 
-plants.push(newPlant)
-displayPlants()
-plantForm.reset()
+    const name = document.getElementById("plantName").value
+    const scientificName = document.getElementById("scientificName").value
+    const category = document.getElementById("plantCategory").value
+    const exposure = document.getElementById('plantExposure').value
+    const quantityValue = document.getElementById('plantQuantity').value
+    const priceValue = document.getElementById('plantPrice').value
+    const quantity = Number(quantityValue)
+    const price = Number(priceValue)
+    const image = document.getElementById('plantImage').value
+    const successMessage = document.getElementById('successMessage')
+    const nameError = document.getElementById("nameError")
+    const scientificNameError = document.getElementById("scientificNameError")
+    const plantCategoryErorr = document.getElementById("plantCategoryErorr")
+    const plantExposureErorr = document.getElementById("plantExposureErorr")
+    const quantityError = document.getElementById("quantityError")
+    const priceError = document.getElementById("priceError")
 
-plantModal.classList.add('hidden')
-plantModal.classList.remove('flex')
-successMessage.classList.remove('hidden')
-setTimeout(function() {
-    successMessage.classList.add('hidden')
-}, 3000)
+    if (name.trim() === "") {
+        nameError.textContent = "Veuillez saisir le nom de la plante"
+        nameError.classList.remove("hidden")
+        return
+    } else {
+        nameError.textContent = ""
+        nameError.classList.add("hidden")
+    }
 
+    if (scientificName === "") {
+        scientificNameError.textContent = "Veuillez saisir le nom scientifique de la plante"
+        scientificNameError.classList.remove("hidden")
+        return
+    } else {
+        scientificNameError.textContent = ""
+        scientificNameError.classList.add("hidden")
+    }
+
+    if (category === "") {
+        plantCategoryErorr.textContent = "Veuillez saisir la catégorie de la plante"
+        plantCategoryErorr.classList.remove("hidden")
+        return
+    } else {
+        plantCategoryErorr.textContent = ""
+        plantCategoryErorr.classList.add("hidden")
+    }
+
+    if (exposure === "") {
+        plantExposureErorr.textContent = "Veuillez saisir l'exposition de la plante"
+        plantExposureErorr.classList.remove("hidden")
+        return
+    } else {
+        plantExposureErorr.textContent = ""
+        plantExposureErorr.classList.add("hidden")
+    }
+
+    if (quantityValue === "" || !Number.isInteger(quantity)) {
+        quantityError.textContent = "Veuillez saisir une quantité sous forme d'un nombre entier"
+        quantityError.classList.remove("hidden")
+        return
+    } else {
+        quantityError.textContent = ""
+        quantityError.classList.add("hidden")
+    }
+
+    if (priceValue === "" || isNaN(price) || price <= 0) {
+        priceError.textContent = "Veuillez saisir un prix supérieur à 0"
+        priceError.classList.remove("hidden")
+        return
+    } else {
+        priceError.textContent = ""
+        priceError.classList.add("hidden")
+    }
+
+    const newPlant = {
+        id: Date.now(),
+        nom: name,
+        nomScientifique: scientificName,
+        categorie: category,
+        exposition: exposure,
+        quantite: quantity,
+        prix: price,
+        image: image
+    }
+
+    plants.push(newPlant)
+    // console.log(plants)
+    displayPlants()
+    plantForm.reset()
+    plantModal.classList.add('hidden')
+    plantModal.classList.remove('flex')
+    successMessage.classList.remove('hidden')
+    setTimeout(function() {
+        successMessage.classList.add('hidden')
+    }, 3000)
 })
-

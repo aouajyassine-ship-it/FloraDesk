@@ -398,7 +398,7 @@
 
                 <div>
                     <label for="plantName" class="block text-sm font-bold mb-2">Nom de la plante</label>
-                    <input type="text" id="plantName" required placeholder="Ex: Menthe verte"
+                    <input type="text" id="plantName" placeholder="Ex: Menthe verte"
                         class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none focus:border-[#8B9C55]">
                     <p id="nameError" class="text-xs text-red-600 mt-1"></p>
                 </div>
@@ -407,13 +407,14 @@
                     <label for="scientificName" class="block text-sm font-bold mb-2">Nom scientifique</label>
                     <input type="text" id="scientificName" placeholder="Ex: Mentha spicata"
                         class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none focus:border-[#8B9C55]">
-                </div>
+                    <p id="scientificNameError" class="text-xs text-red-600 mt-1"></p>
+                    </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                     <div>
                         <label for="plantCategory" class="block text-sm font-bold mb-2">Catégorie</label>
-                        <select id="plantCategory" required
+                        <select id="plantCategory" 
                             class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
                             <option value="">Choisir</option>
                             <option value="Intérieur">Intérieur</option>
@@ -422,17 +423,19 @@
                             <option value="Succulente">Succulente</option>
                             <option value="Fleur">Fleur</option>
                         </select>
+                        <p id="plantCategoryErorr" class="text-xs text-red-600 mt-1"></p>
                     </div>
 
                     <div>
                         <label for="plantExposure" class="block text-sm font-bold mb-2">Exposition</label>
-                        <select id="plantExposure" required
+                        <select id="plantExposure" 
                             class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
                             <option value="">Choisir</option>
                             <option value="Soleil">Soleil</option>
                             <option value="Mi-ombre">Mi-ombre</option>
                             <option value="Ombre">Ombre</option>
                         </select>
+                        <p id="plantExposureErorr" class="text-xs text-red-600 mt-1"></p>
                     </div>
 
                 </div>
@@ -441,14 +444,14 @@
 
                     <div>
                         <label for="plantQuantity" class="block text-sm font-bold mb-2">Quantité</label>
-                        <input type="number" id="plantQuantity" min="0" step="1" required placeholder="10"
+                        <input type="number" id="plantQuantity" min="0" step="1" placeholder="10"
                             class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
                         <p id="quantityError" class="text-xs text-red-600 mt-1"></p>
                     </div>
 
                     <div>
                         <label for="plantPrice" class="block text-sm font-bold mb-2">Prix unitaire (DH)</label>
-                        <input type="number" id="plantPrice" min="0.01" step="0.01" required placeholder="15"
+                        <input type="number" id="plantPrice" min="0.01" step="0.01"  placeholder="15"
                             class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
                         <p id="priceError" class="text-xs text-red-600 mt-1"></p>
                     </div>
@@ -457,7 +460,7 @@
 
                 <div>
                     <label for="plantImage" class="block text-sm font-bold mb-2">URL de l'image (optionnel)</label>
-                    <input type="url" id="plantImage" placeholder="https://..."
+                    <input type="text" id="plantImage" placeholder="https://..."
                         class="w-full bg-[#FAF8F1] border border-[#D9D5C9] rounded-xl px-4 py-3 outline-none">
                 </div>
 
