@@ -103,15 +103,18 @@ plantForm.addEventListener("submit", function(event) {
     const plantExposureErorr = document.getElementById("plantExposureErorr")
     const quantityError = document.getElementById("quantityError")
     const priceError = document.getElementById("priceError")
+    let hasError = false
 
     if (name.trim() === "") {
     nameError.textContent = "Veuillez saisir le nom de la plante"
     nameError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else if (!nameRegex.test(name)) {
     nameError.textContent = "Le nom doit contenir uniquement des lettres"
     nameError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else {
     nameError.textContent = ""
     nameError.classList.add("hidden")
@@ -120,11 +123,13 @@ plantForm.addEventListener("submit", function(event) {
     if (scientificName === "") {
     scientificNameError.textContent = "Veuillez saisir le nom scientifique de la plante"
     scientificNameError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else if (!nameRegex.test(scientificName)) {
     scientificNameError.textContent = "Le nom scientifique doit contenir uniquement des lettres"
     scientificNameError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else {
     scientificNameError.textContent = ""
     scientificNameError.classList.add("hidden")
@@ -133,7 +138,8 @@ plantForm.addEventListener("submit", function(event) {
     if (category === "") {
         plantCategoryErorr.textContent = "Veuillez saisir la catégorie de la plante"
         plantCategoryErorr.classList.remove("hidden")
-        return
+        // return
+        hasError = true
     } else {
         plantCategoryErorr.textContent = ""
         plantCategoryErorr.classList.add("hidden")
@@ -142,7 +148,8 @@ plantForm.addEventListener("submit", function(event) {
     if (exposure === "") {
         plantExposureErorr.textContent = "Veuillez saisir l'exposition de la plante"
         plantExposureErorr.classList.remove("hidden")
-        return
+        // return
+        hasError = true
     } else {
         plantExposureErorr.textContent = ""
         plantExposureErorr.classList.add("hidden")
@@ -151,7 +158,8 @@ plantForm.addEventListener("submit", function(event) {
     if (quantityValue === "" || !quantityRegex.test(quantityValue)) {
     quantityError.textContent = "Veuillez saisir une quantité sous forme d'un nombre entier"
     quantityError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else {
     quantityError.textContent = ""
     quantityError.classList.add("hidden")
@@ -160,11 +168,15 @@ plantForm.addEventListener("submit", function(event) {
     if (priceValue === "" || !priceRegex.test(priceValue) || price <= 0) {
     priceError.textContent = "Veuillez saisir un prix supérieur à 0"
     priceError.classList.remove("hidden")
-    return
+    // return
+    hasError = true
     } else {
     priceError.textContent = ""
     priceError.classList.add("hidden")
     }
+    if (hasError) {
+    return
+}
 
     const newPlant = {
         id: Date.now(),
