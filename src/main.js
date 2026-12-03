@@ -10,6 +10,7 @@ const cancelModal = document.getElementById('cancelModal')
 const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/
 const quantityRegex = /^\d+$/
 const priceRegex = /^\d+(\.\d+)?$/
+const plantId = document.getElementById('plantId')
 
 let plants = []
 
@@ -57,6 +58,23 @@ function displayPlants() {
         const price = document.createElement('p')
         price.textContent = 'Prix : ' + plants[i].prix + ' DH'
 
+        const modifier = document.createElement('button')
+        modifier.textContent = 'Modifier'
+        modifier.classList.add("bg-blue-100","text-blue-700","px-4","py-2","rounded-lg","text-sm","font-medium","hover:bg-blue-200","transition")
+
+         modifier.addEventListener('click', function() {
+         plantModal.classList.remove('hidden')
+         plantModal.classList.add('flex')
+         plantId.value = plants[i].id
+         document.getElementById('plantName').value = plants[i].nom
+         document.getElementById('scientificName').value = plants[i].nomScientifique
+         document.getElementById('plantCategory').value = plants[i].categorie
+         document.getElementById('plantExposure').value = plants[i].exposition
+         document.getElementById('plantQuantity').value = plants[i].quantite
+         document.getElementById('plantPrice').value = plants[i].prix
+         document.getElementById('plantImage').value = plants[i].image
+         })
+    
         card.appendChild(image)
         card.appendChild(name)
         card.appendChild(scientificName)
@@ -64,8 +82,10 @@ function displayPlants() {
         card.appendChild(exposure)
         card.appendChild(quantity)
         card.appendChild(price)
+        card.appendChild(modifier)
         plantsContainer.appendChild(card)
     }
+    
 }
 
 loadPlants()
@@ -103,6 +123,7 @@ plantForm.addEventListener("submit", function(event) {
     const plantExposureErorr = document.getElementById("plantExposureErorr")
     const quantityError = document.getElementById("quantityError")
     const priceError = document.getElementById("priceError")
+    const ModifiersuccessMessage = document.getElementById('ModifiersuccessMessage')
     let hasError = false
 
     if (name.trim() === "") {
@@ -188,15 +209,32 @@ plantForm.addEventListener("submit", function(event) {
         prix: price,
         image: image
     }
-
+    const isEditing = plantId.value !== ""
+    if (!isEditing) { 
     plants.push(newPlant)
+    } else {
+    for (let i = 0; i < plants.length; i++) {
+    if (plants[i].id == plantId.value) {
+        plants[i] = newPlant
+    }
+    }
+    }
+    plantForm.reset()
+    plantId.value = ""
     // console.log(plants)
     displayPlants()
-    plantForm.reset()
     plantModal.classList.add('hidden')
     plantModal.classList.remove('flex')
+    plantForm.reset()
+    if (!isEditing) {
     successMessage.classList.remove('hidden')
     setTimeout(function() {
         successMessage.classList.add('hidden')
     }, 3000)
+} else {
+    ModifiersuccessMessage.classList.remove('hidden')
+    setTimeout(function() {
+        ModifiersuccessMessage.classList.add('hidden')
+    }, 3000)
+}
 })
