@@ -11,6 +11,7 @@ const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/
 const quantityRegex = /^\d+$/
 const priceRegex = /^\d+(\.\d+)?$/
 const plantId = document.getElementById('plantId')
+const totalPlants = document.getElementById('totalPlants')
 
 let plants = []
 
@@ -30,6 +31,7 @@ async function loadPlants() {
 
 function displayPlants() {
     plantsContainer.innerHTML = ''
+    totalPlants.textContent = plants.length
 
     for (let i = 0; i < plants.length; i++) {
 
