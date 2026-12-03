@@ -43,7 +43,7 @@ function displayPlants() {
     return total + (plant.quantite * plant.prix)
     }, 0)
     totalValue.textContent = valueSum + ' DH'
-    
+
     for (let i = 0; i < plants.length; i++) {
 
         const card = document.createElement('div')
@@ -67,6 +67,9 @@ function displayPlants() {
 
         const quantity = document.createElement('p')
         quantity.textContent = 'Quantité : ' + plants[i].quantite
+        if (plants[i].quantite <= 5) {
+            quantity.classList.add('bg-red-100','text-red-700','px-3','py-1','rounded-full','text-sm','font-semibold')
+        }
 
         const price = document.createElement('p')
         price.textContent = 'Prix : ' + plants[i].prix + ' DH'
