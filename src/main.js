@@ -79,14 +79,14 @@ function displayPlants() {
          document.getElementById('plantImage').value = plants[i].image
          })
 
-         supprimer.addEventListener('click', function() {
-         if (window.confirm("Voulez-vous supprimer cette plante ?")) {
-         console.log("Utilisateur a confirmé")
-         } else {
-        console.log("Utilisateur a annulé")
-         }
-         })
-    
+        supprimer.addEventListener('click', function() {
+        if (window.confirm("Voulez-vous supprimer cette plante?")) {
+        plants = plants.filter(function(plant) {
+            return plant.id !== plants[i].id
+        })
+        displayPlants()
+    }
+})
         card.appendChild(image)
         card.appendChild(name)
         card.appendChild(scientificName)
