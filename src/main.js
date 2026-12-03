@@ -14,6 +14,8 @@ const plantId = document.getElementById('plantId')
 const totalPlants = document.getElementById('totalPlants')
 const totalQuantity = document.getElementById('totalQuantity')
 const totalValue = document.getElementById('totalValue')
+const weatherForm = document.getElementById('weatherForm')
+const cityInput = document.getElementById('cityInput')
 
 let plants = []
 
@@ -26,10 +28,45 @@ async function loadPlants() {
         const data = await response.json()
         plants = data
         displayPlants()
+
     } catch(error) {
-        console.log(error)
+        // console.log(error)
     }
 }
+async function city(name) {
+    try {
+        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=10&language=fr&format=json`)
+        if (!response.ok) {
+        throw new Error("Erreur lors de la recherche de la ville")
+    }
+        const data = await response.json()
+        if (!data.results || data.results.length === 0) {
+        throw new Error("Ville introuvable")
+    }
+        // console.log(data)
+            const latitude = data.results[0].latitude
+            const longitude = data.results[0].longitude
+            const weatherResponse = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation&timezone=auto`)
+            if (!weatherResponse.ok) {
+            throw new Error("Erreur lors du chargement de la météo")
+         }
+            const weatherData = await weatherResponse.json()
+            // console.log(weatherData)
+            // console.log(weatherData.current.temperature_2m)
+            document.getElementById('weatherTemperature').textContent = weatherData.current.temperature_2m + '°'
+            document.getElementById('weatherWind').textContent = weatherData.current.wind_speed_10m + ' km/h'
+            weatherData.current.precipitation
+            document.getElementById('weatherRain').textContent = weatherData.current.precipitation + ' mm'
+        } catch(error) {
+      console.log(error)
+    }
+}
+// city('Nador')
+      weatherForm.addEventListener('submit', function(event) {
+      event.preventDefault()
+      const cityName = cityInput.value
+      city(cityName)
+    })
 
 function displayPlants() {
     plantsContainer.innerHTML = ''
@@ -68,6 +105,7 @@ function displayPlants() {
         const quantity = document.createElement('p')
         quantity.textContent = 'Quantité : ' + plants[i].quantite
         if (plants[i].quantite <= 5) {
+            quantity.textContent = 'Stock critique : ' + plants[i].quantite
             quantity.classList.add('bg-red-100','text-red-700','px-3','py-1','rounded-full','text-sm','font-semibold')
         }
 
