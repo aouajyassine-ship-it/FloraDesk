@@ -12,6 +12,7 @@ const quantityRegex = /^\d+$/
 const priceRegex = /^\d+(\.\d+)?$/
 const plantId = document.getElementById('plantId')
 const totalPlants = document.getElementById('totalPlants')
+const totalQuantity = document.getElementById('totalQuantity')
 
 let plants = []
 
@@ -32,6 +33,10 @@ async function loadPlants() {
 function displayPlants() {
     plantsContainer.innerHTML = ''
     totalPlants.textContent = plants.length
+    const quantitySum = plants.reduce(function(total, plant) {
+    return total + plant.quantite
+    }, 0)
+    totalQuantity.textContent = quantitySum
 
     for (let i = 0; i < plants.length; i++) {
 
