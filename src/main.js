@@ -13,6 +13,7 @@ const priceRegex = /^\d+(\.\d+)?$/
 const plantId = document.getElementById('plantId')
 const totalPlants = document.getElementById('totalPlants')
 const totalQuantity = document.getElementById('totalQuantity')
+const totalValue = document.getElementById('totalValue')
 
 let plants = []
 
@@ -38,6 +39,11 @@ function displayPlants() {
     }, 0)
     totalQuantity.textContent = quantitySum
 
+    const valueSum = plants.reduce(function(total, plant) {
+    return total + (plant.quantite * plant.prix)
+    }, 0)
+    totalValue.textContent = valueSum + ' DH'
+    
     for (let i = 0; i < plants.length; i++) {
 
         const card = document.createElement('div')
