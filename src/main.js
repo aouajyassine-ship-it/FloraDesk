@@ -22,6 +22,7 @@ const searchInput = document.getElementById('searchInput')
 const emptyState = document.getElementById('emptyState')
 const categoryFilter = document.getElementById('categoryFilter')
 const sortSelect = document.getElementById("sortSelect")
+const weatherError = document.getElementById('weatherError')
 
 let plants = []
 
@@ -41,6 +42,8 @@ async function loadPlants() {
 }
 async function city(name) {
     try {
+        weatherError.textContent = ''
+        weatherError.classList.add('hidden')
         weatherSearchBtn.textContent = 'Chargement...'
         weatherSearchBtn.disabled = true
         const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=10&language=fr&format=json`)
@@ -73,8 +76,10 @@ async function city(name) {
             document.getElementById('wateringAdvice').textContent = "☀️ Pas de précipitations. Pensez à arroser vos plantes selon leurs besoins."
              }
         } catch(error) {
-      console.log(error)
-    }finally {
+          console.log(error)
+          weatherError.textContent = error.message
+          weatherError.classList.remove('hidden')
+        }finally {
     weatherSearchBtn.textContent = 'Vérifier ↗'
     weatherSearchBtn.disabled = false
 }
