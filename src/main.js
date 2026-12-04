@@ -88,6 +88,13 @@ async function city(name) {
 
 function displayPlants() {
     plantsContainer.innerHTML = ''
+
+    if (plants.length === 0) {
+    emptyState.classList.remove('hidden')
+    } else {
+    emptyState.classList.add('hidden')
+    }
+
     totalPlants.textContent = plants.length
     const quantitySum = plants.reduce(function(total, plant) {
     return total + plant.quantite
@@ -211,10 +218,10 @@ if (sortValue === 'quantity-desc') {
         card.appendChild(supprimer)
         plantsContainer.appendChild(card)
     }
-    if (foundPlants === 0) {
-        emptyState.classList.remove('hidden')
-    } else {
-        emptyState.classList.add('hidden')
+    if (foundPlants === 0 && plants.length > 0) {
+    emptyState.classList.remove('hidden')
+    } else if (foundPlants > 0) {
+    emptyState.classList.add('hidden')
     }
     
 }
