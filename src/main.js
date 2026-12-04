@@ -20,6 +20,7 @@ const weatherDescription = document.getElementById('weatherDescription')
 const weatherSearchBtn = document.getElementById('weatherSearchBtn')
 const searchInput = document.getElementById('searchInput')
 const emptyState = document.getElementById('emptyState')
+const categoryFilter = document.getElementById('categoryFilter')
 
 let plants = []
 
@@ -98,13 +99,14 @@ function displayPlants() {
     totalValue.textContent = valueSum + ' DH'
 
     const searchValue = searchInput.value.toLowerCase()
+    const categoryValue = categoryFilter.value
 
     let foundPlants = 0
 
     for (let i = 0; i < plants.length; i++) {
-        if (!plants[i].nom.toLowerCase().includes(searchValue)) {
-        continue
-    }
+        if (!plants[i].nom.toLowerCase().includes(searchValue) || (categoryValue !== 'all' && plants[i].categorie !== categoryValue)) {
+    continue
+}
     foundPlants++
 
         const card = document.createElement('div')
@@ -201,6 +203,9 @@ cancelModal.addEventListener('click', function() {
 })
 
 searchInput.addEventListener('input', function() {
+    displayPlants()
+})
+categoryFilter.addEventListener('change', function() {
     displayPlants()
 })
 
