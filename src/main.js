@@ -18,6 +18,8 @@ const weatherForm = document.getElementById('weatherForm')
 const cityInput = document.getElementById('cityInput')
 const weatherDescription = document.getElementById('weatherDescription')
 const weatherSearchBtn = document.getElementById('weatherSearchBtn')
+const searchInput = document.getElementById('searchInput')
+const emptyState = document.getElementById('emptyState')
 
 let plants = []
 
@@ -95,7 +97,15 @@ function displayPlants() {
     }, 0)
     totalValue.textContent = valueSum + ' DH'
 
+    const searchValue = searchInput.value.toLowerCase()
+
+    let foundPlants = 0
+
     for (let i = 0; i < plants.length; i++) {
+        if (!plants[i].nom.toLowerCase().includes(searchValue)) {
+        continue
+    }
+    foundPlants++
 
         const card = document.createElement('div')
         card.className = 'plant-card'
@@ -166,6 +176,11 @@ function displayPlants() {
         card.appendChild(supprimer)
         plantsContainer.appendChild(card)
     }
+    if (foundPlants === 0) {
+        emptyState.classList.remove('hidden')
+    } else {
+        emptyState.classList.add('hidden')
+    }
     
 }
 
@@ -183,6 +198,10 @@ closeModal.addEventListener("click", function() {
 cancelModal.addEventListener('click', function() {
     plantModal.classList.add('hidden')
     plantModal.classList.remove('flex')
+})
+
+searchInput.addEventListener('input', function() {
+    displayPlants()
 })
 
 plantForm.addEventListener("submit", function(event) {
