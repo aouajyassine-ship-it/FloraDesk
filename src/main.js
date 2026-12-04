@@ -16,6 +16,8 @@ const totalQuantity = document.getElementById('totalQuantity')
 const totalValue = document.getElementById('totalValue')
 const weatherForm = document.getElementById('weatherForm')
 const cityInput = document.getElementById('cityInput')
+const weatherDescription = document.getElementById('weatherDescription')
+const weatherSearchBtn = document.getElementById('weatherSearchBtn')
 
 let plants = []
 
@@ -35,6 +37,8 @@ async function loadPlants() {
 }
 async function city(name) {
     try {
+        weatherSearchBtn.textContent = 'Chargement...'
+        weatherSearchBtn.disabled = true
         const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=10&language=fr&format=json`)
         if (!response.ok) {
         throw new Error("Erreur lors de la recherche de la ville")
@@ -54,12 +58,22 @@ async function city(name) {
             // console.log(weatherData)
             // console.log(weatherData.current.temperature_2m)
             document.getElementById('weatherTemperature').textContent = weatherData.current.temperature_2m + '°'
+            weatherDescription.classList.add("hidden")
             document.getElementById('weatherWind').textContent = weatherData.current.wind_speed_10m + ' km/h'
-            weatherData.current.precipitation
             document.getElementById('weatherRain').textContent = weatherData.current.precipitation + ' mm'
+            const precipitation = weatherData.current.precipitation
+            // const precipitation = 2
+            if (precipitation > 0) {
+            document.getElementById('wateringAdvice').textContent = "🌧️ Il pleut ! Réduisez l'arrosage de vos plantes."
+            } else {
+            document.getElementById('wateringAdvice').textContent = "☀️ Pas de précipitations. Pensez à arroser vos plantes selon leurs besoins."
+             }
         } catch(error) {
       console.log(error)
-    }
+    }finally {
+    weatherSearchBtn.textContent = 'Vérifier ↗'
+    weatherSearchBtn.disabled = false
+}
 }
 // city('Nador')
       weatherForm.addEventListener('submit', function(event) {
