@@ -21,6 +21,7 @@ const weatherSearchBtn = document.getElementById('weatherSearchBtn')
 const searchInput = document.getElementById('searchInput')
 const emptyState = document.getElementById('emptyState')
 const categoryFilter = document.getElementById('categoryFilter')
+const sortSelect = document.getElementById("sortSelect")
 
 let plants = []
 
@@ -100,11 +101,43 @@ function displayPlants() {
 
     const searchValue = searchInput.value.toLowerCase()
     const categoryValue = categoryFilter.value
+    let sortedPlants = [...plants]
+    const sortValue = sortSelect.value
+    if (sortValue === 'name-asc') {
+    sortedPlants.sort(function(a, b) {
+        return a.nom.localeCompare(b.nom)
+    })
+}
+    if (sortValue === 'name-desc') {
+    sortedPlants.sort(function(a, b) {
+        return b.nom.localeCompare(a.nom)
+    })
+}
+    if (sortValue === 'price-asc') {
+    sortedPlants.sort(function(a, b) {
+        return a.prix - b.prix
+    })
+}
+if (sortValue === 'price-desc') {
+    sortedPlants.sort(function(a, b) {
+        return b.prix - a.prix
+    })
+}
+if (sortValue === 'quantity-asc') {
+    sortedPlants.sort(function(a, b) {
+        return a.quantite - b.quantite
+    })
+}
+if (sortValue === 'quantity-desc') {
+    sortedPlants.sort(function(a, b) {
+        return b.quantite - a.quantite
+    })
+}
 
     let foundPlants = 0
 
-    for (let i = 0; i < plants.length; i++) {
-        if (!plants[i].nom.toLowerCase().includes(searchValue) || (categoryValue !== 'all' && plants[i].categorie !== categoryValue)) {
+    for (let i = 0; i < sortedPlants.length; i++) {
+        if (!sortedPlants[i].nom.toLowerCase().includes(searchValue) || (categoryValue !== 'all' && sortedPlants[i].categorie !== categoryValue)) {
     continue
 }
     foundPlants++
@@ -113,30 +146,30 @@ function displayPlants() {
         card.className = 'plant-card'
 
         const image = document.createElement('img')
-        image.src = plants[i].image
-        image.alt = plants[i].nom
+        image.src = sortedPlants[i].image
+        image.alt = sortedPlants[i].nom
 
         const name = document.createElement('h3')
-        name.textContent = plants[i].nom
+        name.textContent = sortedPlants[i].nom
 
         const scientificName = document.createElement('p')
-        scientificName.textContent = plants[i].nomScientifique
+        scientificName.textContent = sortedPlants[i].nomScientifique
 
         const category = document.createElement('p')
-        category.textContent = 'Catégorie : ' + plants[i].categorie
+        category.textContent = 'Catégorie : ' + sortedPlants[i].categorie
 
         const exposure = document.createElement('p')
-        exposure.textContent = 'Exposition : ' + plants[i].exposition
+        exposure.textContent = 'Exposition : ' + sortedPlants[i].exposition
 
         const quantity = document.createElement('p')
-        quantity.textContent = 'Quantité : ' + plants[i].quantite
-        if (plants[i].quantite <= 5) {
-            quantity.textContent = 'Stock critique : ' + plants[i].quantite
+        quantity.textContent = 'Quantité : ' + sortedPlants[i].quantite
+        if (sortedPlants[i].quantite <= 5) {
+            quantity.textContent = 'Stock critique : ' + sortedPlants[i].quantite
             quantity.classList.add('bg-red-100','text-red-700','px-3','py-1','rounded-full','text-sm','font-semibold')
         }
 
         const price = document.createElement('p')
-        price.textContent = 'Prix : ' + plants[i].prix + ' DH'
+        price.textContent = 'Prix : ' + sortedPlants[i].prix + ' DH'
 
         const modifier = document.createElement('button')
         modifier.textContent = 'Modifier'
@@ -149,20 +182,20 @@ function displayPlants() {
          modifier.addEventListener('click', function() {
          plantModal.classList.remove('hidden')
          plantModal.classList.add('flex')
-         plantId.value = plants[i].id
-         document.getElementById('plantName').value = plants[i].nom
-         document.getElementById('scientificName').value = plants[i].nomScientifique
-         document.getElementById('plantCategory').value = plants[i].categorie
-         document.getElementById('plantExposure').value = plants[i].exposition
-         document.getElementById('plantQuantity').value = plants[i].quantite
-         document.getElementById('plantPrice').value = plants[i].prix
-         document.getElementById('plantImage').value = plants[i].image
+         plantId.value = sortedPlants[i].id
+         document.getElementById('plantName').value = sortedPlants[i].nom
+         document.getElementById('scientificName').value = sortedPlants[i].nomScientifique
+         document.getElementById('plantCategory').value = sortedPlants[i].categorie
+         document.getElementById('plantExposure').value = sortedPlants[i].exposition
+         document.getElementById('plantQuantity').value = sortedPlants[i].quantite
+         document.getElementById('plantPrice').value = sortedPlants[i].prix
+         document.getElementById('plantImage').value = sortedPlants[i].image
          })
 
         supprimer.addEventListener('click', function() {
         if (window.confirm("Voulez-vous supprimer cette plante?")) {
         plants = plants.filter(function(plant) {
-            return plant.id !== plants[i].id
+            return plant.id !== sortedPlants[i].id
         })
         displayPlants()
     }
@@ -206,6 +239,9 @@ searchInput.addEventListener('input', function() {
     displayPlants()
 })
 categoryFilter.addEventListener('change', function() {
+    displayPlants()
+})
+sortSelect.addEventListener('change', function() {
     displayPlants()
 })
 
