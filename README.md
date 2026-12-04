@@ -1,223 +1,148 @@
-# 🌿 FloraDesk
+# FloraDesk
 
-[![Statut](https://img.shields.io/badge/statut-en_d%C3%A9veloppement-F59E0B?style=flat-square)](#état-du-projet)
-[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#technologies)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](#technologies)
-[![Open-Meteo](https://img.shields.io/badge/Open--Meteo-%C3%A0_venir-lightgrey?style=flat-square)](https://open-meteo.com/)
+Application web de gestion de pépinière : catalogue de plantes, suivi des stocks et consultation météo.
 
-**FloraDesk** est une application web de gestion de pépinière. À terme, elle permettra de gérer un inventaire de plantes, de suivre les quantités en stock, de calculer la valeur totale du stock et de consulter la météo d'une ville via l'API [Open-Meteo](https://open-meteo.com/).
+## Description du projet
 
-> [!IMPORTANT]
-> Le projet est actuellement au stade de l'initialisation technique. Le socle Vite + Tailwind CSS est en place, mais **aucune fonctionnalité métier n'est encore implémentée**. Les éléments marqués « À venir » décrivent le périmètre prévu par le brief, et non des fonctionnalités disponibles.
+**FloraDesk** est une application front-end qui centralise la gestion quotidienne d'une pépinière. Elle permet de consulter un catalogue de plantes, de suivre les quantités disponibles et la valeur du stock, d'ajouter, modifier ou supprimer des plantes, et de consulter les conditions météo d'une ville afin d'adapter l'arrosage.
+
+L'application fonctionne entièrement dans le navigateur, sans backend. Le catalogue initial est chargé depuis `public/plants.json`.
 
 ## Sommaire
 
-- [Présentation](#présentation)
-- [État du projet](#état-du-projet)
-- [Technologies](#technologies)
 - [Fonctionnalités](#fonctionnalités)
-- [Installation et lancement](#installation-et-lancement)
+- [Technologies utilisées](#technologies-utilisées)
+- [Installation](#installation)
+- [Lancement du projet](#lancement-du-projet)
 - [Structure du projet](#structure-du-projet)
-- [Captures d'écran](#captures-décran)
-- [Prochaines étapes](#prochaines-étapes)
-- [Ressources](#ressources)
-- [Licence](#licence)
-
-## Présentation
-
-FloraDesk vise à centraliser la gestion quotidienne d'une pépinière dans une interface web unique :
-
-- suivre un inventaire de plantes ;
-- contrôler les quantités disponibles et identifier les stocks critiques ;
-- calculer la valeur totale du stock ;
-- consulter la météo d'une ville pour anticiper l'entretien des plantes.
-
-Le dépôt du projet est disponible sur GitHub : [aouajyassine-ship-it/FloraDesk](https://github.com/aouajyassine-ship-it/FloraDesk).
-
-## État du projet
-
-| Élément | État actuel |
-| --- | --- |
-| Socle Vite | ✅ Initialisé — scripts `dev`, `build` et `preview` disponibles |
-| Tailwind CSS | ✅ Installé et connecté au build Vite |
-| Interface utilisateur | 🚧 Non développée — le conteneur `#app` est vide |
-| Fonctionnalités métier | 🚧 Non implémentées |
-| API Open-Meteo | ⏳ Non intégrée |
-| Jeu de données `plants.json` | ⏳ Fichier présent mais vide |
-| Captures d'écran | ⏳ Aucune disponible |
-
-## Technologies
-
-| Technologie | Version / état | Utilisation |
-| --- | --- | --- |
-| HTML5 | Utilisé | Structure de la page et point d'entrée de l'application |
-| Tailwind CSS | 4.x (`^4.3.5`) | Styles utilitaires, via le plugin officiel Vite |
-| JavaScript Vanilla | ES6+ | Logique applicative (à développer) |
-| Vite | 8.x (`^8.4.0`) | Serveur de développement et build de production |
-| Open-Meteo API | Non intégrée | Widget météo (fonctionnalité prévue) |
-| Git & GitHub | Dépôt local initialisé, distant configuré | Versioning du code |
+- [Utilisation](#utilisation)
+- [API météo](#api-météo)
+- [Limites actuelles](#limites-actuelles)
+- [Auteur](#auteur)
 
 ## Fonctionnalités
 
-### Socle technique en place
+### Tableau de bord
 
-| Élément | Détail | Statut |
-| --- | --- | --- |
-| Projet Vite | `package.json` expose les scripts `dev`, `build` et `preview` | ✅ Opérationnel |
-| Intégration Tailwind CSS | Plugin `@tailwindcss/vite` dans `vite.config.js` et `@import "tailwindcss"` dans `src/style.css` | ✅ Opérationnel |
-| Point d'entrée | `index.html` charge `src/main.js`, qui importe la feuille de styles globale | ✅ En place |
-| Configuration Git | Dépôt local initialisé avec un remote GitHub | ✅ Configuré |
+- Affichage du nombre de références végétales.
+- Calcul de la quantité totale disponible.
+- Calcul de la valeur totale du stock à partir des quantités et des prix unitaires, en dirhams (DH).
+- Mise à jour automatique des indicateurs après un ajout, une modification ou une suppression.
 
-### Fonctionnalités métier prévues
+### Catalogue
 
-Le tableau ci-dessous reprend le périmètre fonctionnel du brief. **Aucune de ces fonctionnalités n'est encore disponible dans l'interface actuelle** : `src/main.js` se contente d'importer `src/style.css`.
+- Affichage des plantes sous forme de fiches avec image, nom, nom scientifique, catégorie, exposition, quantité et prix.
+- Ajout d'une plante via une fenêtre modale.
+- Modification d'une plante existante avec le même formulaire.
+- Suppression d'une plante après confirmation.
+- Validation des champs du formulaire : nom et nom scientifique composés de lettres et d'espaces, catégorie et exposition obligatoires, quantité entière, prix supérieur à 0.
+- Signalement « Stock critique » pour les plantes dont la quantité est inférieure ou égale à 5.
+- Messages de confirmation après un ajout ou une modification.
 
-| Fonctionnalité | Description attendue | Statut |
-| --- | --- | --- |
-| Tableau de bord et KPIs | Vue synthétique des indicateurs clés de la pépinière, dont la valeur totale du stock | 🚧 À venir |
-| Gestion des plantes (CRUD) | Création, consultation, modification et suppression des plantes | 🚧 À venir |
-| Validation des formulaires | Contrôle des champs saisis à l'aide d'expressions régulières (Regex) | 🚧 À venir |
-| Détection du stock critique | Signalement des plantes dont la quantité est inférieure ou égale à 5 | 🚧 À venir |
-| Recherche | Recherche d'une plante par nom commun ou nom scientifique | 🚧 À venir |
-| Filtrage | Filtrage des plantes par catégorie | 🚧 À venir |
-| Tri | Tri par nom, par prix ou par quantité | 🚧 À venir |
-| Widget météo | Affichage de la météo d'une ville via l'API Open-Meteo | 🚧 À venir |
-| Gestion des erreurs et des chargements | États de chargement et messages d'erreur lors des interactions et appels API | 🚧 À venir |
+### Recherche, filtrage et tri
 
-## Installation et lancement
+- Recherche d'une plante par son nom.
+- Filtrage par catégorie : Intérieur, Aromatique, Arbre fruitier, Succulente ou Fleur.
+- Tri par nom (A à Z ou Z à A), par prix (croissant ou décroissant) ou par quantité en stock (croissante ou décroissante).
+- Affichage d'un état vide lorsqu'aucune plante ne correspond à la recherche.
+
+### Météo
+
+- Recherche d'une ville par son nom.
+- Affichage de la température actuelle, de la vitesse du vent et des précipitations.
+- Conseil d'arrosage adapté aux précipitations : réduction de l'arrosage en cas de pluie, sinon arrosage recommandé selon les besoins des plantes.
+- Bouton en état de chargement pendant la requête et message d'erreur en cas de ville introuvable ou d'échec de chargement.
+
+## Technologies utilisées
+
+| Technologie | Utilisation dans le projet |
+| --- | --- |
+| HTML5 | Structure de l'interface et de la fenêtre modale dans `index.html` |
+| CSS et Tailwind CSS 4 (`^4.3.5`) | Mise en forme de l'interface avec les classes utilitaires, le plugin `@tailwindcss/vite` et l'import dans `src/style.css` |
+| JavaScript Vanilla (modules ES) | Logique de l'application dans `src/main.js` : catalogue, formulaires, filtres, tri et météo |
+| Vite 8 (`^8.4.0`) | Serveur de développement, build et prévisualisation |
+| API Open-Meteo | Géocodage des villes et récupération des conditions météo actuelles, sans clé API |
+
+## Installation
 
 ### Prérequis
 
-- [Node.js](https://nodejs.org/) `^20.19.0` ou `>=22.12.0` — exigence de Vite 8 ;
-- npm, fourni avec Node.js ;
-- Git.
+- Node.js `^20.19.0` ou `>=22.12.0`, version requise par Vite 8.
+- npm, fourni avec Node.js.
 
-### Cloner et installer le projet
+### Installer les dépendances
+
+Depuis la racine du projet :
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://github.com/aouajyassine-ship-it/FloraDesk.git
-
-# 2. Se placer dans le dossier du projet
-cd FloraDesk
-
-# 3. Installer les dépendances
 npm install
 ```
 
-### Lancer le serveur de développement
+## Lancement du projet
+
+Démarrer le serveur de développement :
 
 ```bash
 npm run dev
 ```
 
-Vite affiche l'URL locale dans le terminal. Par défaut : [http://localhost:5173](http://localhost:5173). Ouvrez cette adresse dans un navigateur. Si le port est déjà occupé, Vite sélectionne automatiquement le suivant.
+Vite affiche l'adresse locale dans le terminal. Par défaut : [http://localhost:5173](http://localhost:5173). Si le port est déjà utilisé, Vite sélectionne automatiquement le suivant.
 
-> À ce stade, la page affiche uniquement le conteneur `#app` vide. C'est le comportement attendu tant que l'interface métier n'a pas été développée.
-
-### Construire et prévisualiser la version de production
-
-```bash
-# Générer le build dans dist/
-npm run build
-
-# Prévisualiser le build localement
-npm run preview
-```
-
-Le serveur de prévisualisation utilise généralement [http://localhost:4173](http://localhost:4173).
-
-### Scripts disponibles
+### Autres scripts
 
 | Commande | Action |
 | --- | --- |
-| `npm run dev` | Lance le serveur de développement Vite avec rechargement à chaud |
 | `npm run build` | Génère la version de production dans `dist/` |
-| `npm run preview` | Sert localement le build de production |
-
-> Aucun script de test, de lint ou de formatage n'est configuré dans `package.json` à ce jour.
+| `npm run preview` | Prévisualise localement le build de production |
 
 ## Structure du projet
-
-Arborescence réelle du projet (hors dossiers générés `node_modules/`, `dist/` et `.git/`) :
 
 ```text
 FloraDesk/
 ├── public/
-│   ├── favicon.svg
-│   └── icons.svg
+│   ├── images/              # Images des plantes et visuel principal
+│   └── plants.json          # Catalogue initial (12 plantes)
 ├── src/
-│   ├── assets/
-│   │   ├── hero.png
-│   │   ├── javascript.svg
-│   │   └── vite.svg
-│   ├── counter.js
-│   ├── main.js
-│   └── style.css
+│   ├── assets/              # Ressources graphiques non référencées par l'interface
+│   ├── counter.js           # Utilitaire de démonstration non importé
+│   ├── main.js              # Logique de l'application
+│   └── style.css            # Import de Tailwind CSS
 ├── .gitignore
-├── index.html
+├── index.html               # Structure de l'interface et fenêtre modale
 ├── package-lock.json
 ├── package.json
-├── plants.json
 ├── README.md
-└── vite.config.js
+└── vite.config.js           # Configuration de Vite et de Tailwind CSS
 ```
 
-| Chemin | Rôle actuel |
-| --- | --- |
-| `index.html` | Coquille HTML de l'application, avec le conteneur `#app` et le chargement de `src/main.js` |
-| `src/main.js` | Point d'entrée JavaScript ; importe uniquement `src/style.css` pour l'instant |
-| `src/style.css` | Feuille de styles globale important Tailwind CSS |
-| `src/counter.js` | Helper de démonstration non importé par l'application actuelle |
-| `src/assets/` | Visuels du modèle initial, non référencés par la page actuelle |
-| `public/favicon.svg` | Favicon référencé dans `index.html` |
-| `public/icons.svg` | Sprite d'icônes non référencé par la page actuelle |
-| `plants.json` | Fichier de données présent mais vide, réservé à l'inventaire |
-| `vite.config.js` | Configuration Vite avec le plugin Tailwind CSS |
-| `package.json` | Dépendances et scripts npm du projet |
-| `package-lock.json` | Versions verrouillées des dépendances |
-| `.gitignore` | Fichiers et dossiers exclus du versioning |
+Les dossiers `node_modules/` et `dist/` sont générés localement et ignorés par Git.
 
-## Captures d'écran
+## Utilisation
 
-> 📷 **Aucune capture d'écran n'est disponible pour le moment.** L'interface n'étant pas encore développée, cette section est un emplacement réservé.
+1. **Consulter les indicateurs** : la section « Les chiffres de votre pépinière » affiche le nombre de références, la quantité totale et la valeur du stock.
+2. **Explorer la collection** : la section « La collection » présente les fiches des plantes. La recherche, le filtre par catégorie et le classement permettent d'affiner la liste.
+3. **Ajouter une plante** : cliquer sur « + Ajouter une plante », remplir le formulaire, puis cliquer sur « Enregistrer la plante ». Les champs sont validés avant l'ajout.
+4. **Modifier ou supprimer une plante** : utiliser le bouton « Modifier » d'une fiche pour rouvrir le formulaire, ou le bouton « supprimer » puis confirmer la suppression.
+5. **Consulter la météo** : saisir une ville dans la section « Le climat du jour » et cliquer sur « Vérifier ». La température, le vent, les précipitations et un conseil d'arrosage s'affichent.
 
-Lorsque les captures seront prêtes, créez le dossier `docs/screenshots/`, ajoutez-y les images puis décommentez les lignes ci-dessous.
+> **Données non persistées :** les ajouts, modifications et suppressions sont conservés uniquement en mémoire pendant la session. Un rechargement de la page réinitialise le catalogue à partir de `public/plants.json`. Aucun backend ni stockage local n'est utilisé.
 
-| Vue | Fichier proposé | Disponibilité |
-| --- | --- | --- |
-| Tableau de bord | `docs/screenshots/dashboard.png` | À ajouter |
-| Gestion des plantes | `docs/screenshots/plantes.png` | À ajouter |
-| Widget météo | `docs/screenshots/meteo.png` | À ajouter |
+## API météo
 
-```html
-<!-- Décommenter après avoir ajouté les images :
-![Tableau de bord FloraDesk](docs/screenshots/dashboard.png)
-![Gestion des plantes](docs/screenshots/plantes.png)
-![Widget météo](docs/screenshots/meteo.png)
--->
-```
+Le module météo repose sur deux services publics d'[Open-Meteo](https://open-meteo.com/), appelés directement depuis `src/main.js` :
 
-## Prochaines étapes
+1. **Géocodage** : `https://geocoding-api.open-meteo.com/v1/search` convertit le nom de ville saisi en latitude et longitude. La recherche est effectuée en français et le premier résultat est utilisé.
+2. **Prévisions** : `https://api.open-meteo.com/v1/forecast` récupère les conditions actuelles aux coordonnées obtenues : température (`temperature_2m`), vitesse du vent (`wind_speed_10m`) et précipitations (`precipitation`), avec le fuseau horaire automatique.
 
-Les prochains travaux, issus du périmètre fonctionnel du brief, sont les suivants :
+L'interface affiche la température, le vent et les précipitations. Un conseil d'arrosage est généré selon les précipitations : s'il pleut, l'arrosage est à réduire ; sinon, il est recommandé d'arroser selon les besoins des plantes. Aucune clé API n'est nécessaire.
 
-- construire l'interface et le tableau de bord avec les KPIs ;
-- développer le CRUD des plantes et la validation des formulaires avec Regex ;
-- ajouter la recherche, le filtrage, le tri et la détection du stock critique ;
-- intégrer le widget météo Open-Meteo ;
-- mettre en place les états de chargement et la gestion des erreurs ;
-- compléter la documentation avec des captures d'écran.
+## Limites actuelles
 
-## Ressources
+- Les données ne sont pas persistées : le catalogue revient à son état initial après un rechargement de la page.
+- L'application ne dispose ni de backend, ni de base de données, ni de système d'authentification.
+- Aucun script de test ou de lint n'est configuré dans `package.json`.
+- `src/counter.js` et les fichiers de `src/assets/` ne sont pas utilisés par l'application.
 
-- [Dépôt GitHub FloraDesk](https://github.com/aouajyassine-ship-it/FloraDesk)
-- [Documentation officielle de Vite](https://vite.dev/)
-- [Documentation officielle de Tailwind CSS](https://tailwindcss.com/)
-- [API Open-Meteo](https://open-meteo.com/)
+## Auteur
 
-## Licence
-
-Aucune licence n'est encore définie pour ce projet. Aucun fichier `LICENSE` n'est présent dans le dépôt.
+**Yassine Aouaj**
