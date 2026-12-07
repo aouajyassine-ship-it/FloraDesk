@@ -23,6 +23,7 @@ const emptyState = document.getElementById('emptyState')
 const categoryFilter = document.getElementById('categoryFilter')
 const sortSelect = document.getElementById("sortSelect")
 const weatherError = document.getElementById('weatherError')
+const scientificNameError = document.getElementById("scientificNameError")
 
 let plants = []
 
@@ -256,6 +257,38 @@ categoryFilter.addEventListener('change', function() {
 sortSelect.addEventListener('change', function() {
     displayPlants()
 })
+
+document.getElementById('plantName').addEventListener('input', function() {
+    const name = this.value
+
+    if (name.trim() === '') {
+        nameError.textContent = ''
+        nameError.classList.add('hidden')
+    } else if (!nameRegex.test(name)) {
+        nameError.textContent = 'Le nom doit contenir uniquement des lettres'
+        nameError.classList.remove('hidden')
+    } else {
+        nameError.textContent = ''
+        nameError.classList.add('hidden')
+    }
+})
+
+document.getElementById('scientificName').addEventListener('input', function() {
+    const scientificName = this.value
+
+    if (scientificName.trim() === '') {
+        scientificNameError.textContent = ''
+        scientificNameError.classList.add('hidden')
+    } else if (!nameRegex.test(scientificName)) {
+        scientificNameError.textContent = 'Le nom scientifique doit contenir uniquement des lettres'
+        scientificNameError.classList.remove('hidden')
+    } else {
+        scientificNameError.textContent = ''
+        scientificNameError.classList.add('hidden')
+    }
+})
+
+
 
 plantForm.addEventListener("submit", function(event) {
     event.preventDefault()
