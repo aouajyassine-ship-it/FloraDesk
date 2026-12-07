@@ -24,6 +24,7 @@ const categoryFilter = document.getElementById('categoryFilter')
 const sortSelect = document.getElementById("sortSelect")
 const weatherError = document.getElementById('weatherError')
 const scientificNameError = document.getElementById("scientificNameError")
+const plantsCount = document.getElementById('plantsCount')
 
 let plants = []
 
@@ -150,6 +151,7 @@ if (sortValue === 'quantity-desc') {
     let foundPlants = 0
 
     for (let i = 0; i < sortedPlants.length; i++) {
+        plantsCount.textContent = foundPlants
         if (!sortedPlants[i].nom.toLowerCase().includes(searchValue) || (categoryValue !== 'all' && sortedPlants[i].categorie !== categoryValue)) {
     continue
 }
