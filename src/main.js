@@ -28,6 +28,7 @@ const plantsCount = document.getElementById('plantsCount')
 
 let plants = []
 
+// Chargement des plantes depuis le fichier JSON avec Fetch
 async function loadPlants() {
     try {
         const response = await fetch('/plants.json')
@@ -42,6 +43,7 @@ async function loadPlants() {
         // console.log(error)
     }
 }
+// Recherche des coordonnées géographiques et récupération des données météorologiques
 async function city(name) {
     try {
         weatherError.textContent = ''
@@ -93,6 +95,7 @@ async function city(name) {
       city(cityName)
     })
 
+// Fonction principale pour afficher les plantes et actualiser le tableau de bord
 function displayPlants() {
     plantsContainer.innerHTML = ''
 
@@ -113,6 +116,7 @@ function displayPlants() {
     }, 0)
     totalValue.textContent = valueSum + ' DH'
 
+    //la Recherche et le filtrage
     const searchValue = searchInput.value.toLowerCase()
     const categoryValue = categoryFilter.value
     let sortedPlants = [...plants]
@@ -124,7 +128,7 @@ function displayPlants() {
 }
     if (sortValue === 'name-desc') {
     sortedPlants.sort(function(a, b) {
-        return b.nom.localeCompare(a.nom)
+        return b.nom.localeCompare(a.nom) 
     })
 }
     if (sortValue === 'price-asc') {
@@ -149,6 +153,7 @@ if (sortValue === 'quantity-desc') {
 }
 
     let foundPlants = 0
+// Parcours des plantes pour appliquer la recherche et le filtre
 
     for (let i = 0; i < sortedPlants.length; i++) {
         plantsCount.textContent = foundPlants
@@ -156,7 +161,7 @@ if (sortValue === 'quantity-desc') {
     continue
 }
     foundPlants++
-
+        // Création des éléments HTML de la carte de chaque plante
         const card = document.createElement('div')
         card.className = 'plant-card'
 
@@ -194,6 +199,7 @@ if (sortValue === 'quantity-desc') {
         supprimer.textContent = 'supprimer'
         supprimer.classList.add("bg-red-100", "text-red-700", "px-4", "py-2", "rounded-lg", "text-sm", "font-medium", "hover:bg-red-200", "transition")
 
+        // Ouverture du formulaire avec les informations de la plante sélectionnée
          modifier.addEventListener('click', function() {
          plantModal.classList.remove('hidden')
          plantModal.classList.add('flex')
@@ -207,6 +213,7 @@ if (sortValue === 'quantity-desc') {
          document.getElementById('plantImage').value = sortedPlants[i].image
          })
 
+        // Suppression de la plante après confirmation de l'utilisateur
         supprimer.addEventListener('click', function() {
         if (window.confirm("Voulez-vous supprimer cette plante?")) {
         plants = plants.filter(function(plant) {
@@ -234,6 +241,7 @@ if (sortValue === 'quantity-desc') {
     
 }
 
+// Chargement initial des plantes au démarrage de l'application
 loadPlants()
 openAddModal.addEventListener("click", function() {
     plantModal.classList.remove('hidden')
@@ -249,10 +257,11 @@ cancelModal.addEventListener('click', function() {
     plantModal.classList.add('hidden')
     plantModal.classList.remove('flex')
 })
-
+// Actualisation des cartes lors de la saisie dans la barre de recherche
 searchInput.addEventListener('input', function() {
     displayPlants()
 })
+// Actualisation des plantes selon la catégorie sélectionnée
 categoryFilter.addEventListener('change', function() {
     displayPlants()
 })
@@ -260,6 +269,7 @@ sortSelect.addEventListener('change', function() {
     displayPlants()
 })
 
+// Validation du nom de la plante en temps réel pendant la saisie
 document.getElementById('plantName').addEventListener('input', function() {
     const name = this.value
 
@@ -275,6 +285,7 @@ document.getElementById('plantName').addEventListener('input', function() {
     }
 })
 
+// Validation du nom scientifique en temps réel pendant la saisie
 document.getElementById('scientificName').addEventListener('input', function() {
     const scientificName = this.value
 
@@ -291,7 +302,7 @@ document.getElementById('scientificName').addEventListener('input', function() {
 })
 
 
-
+// Gestion de la soumission du formulaire pour ajouter ou modifier une plante
 plantForm.addEventListener("submit", function(event) {
     event.preventDefault()
 
@@ -314,6 +325,7 @@ plantForm.addEventListener("submit", function(event) {
     const ModifiersuccessMessage = document.getElementById('ModifiersuccessMessage')
     let hasError = false
 
+    // Vérification du nom de la plante
     if (name.trim() === "") {
     nameError.textContent = "Veuillez saisir le nom de la plante"
     nameError.classList.remove("hidden")
@@ -383,10 +395,12 @@ plantForm.addEventListener("submit", function(event) {
     priceError.textContent = ""
     priceError.classList.add("hidden")
     }
+    // Arrêt de la soumission si au moins une erreur est détectée
     if (hasError) {
     return
 }
 
+    // Création d'un objet contenant les informations de la plante
     const newPlant = {
         id: Date.now(),
         nom: name,
@@ -398,6 +412,7 @@ plantForm.addEventListener("submit", function(event) {
         image: image
     }
     const isEditing = plantId.value !== ""
+    // Ajout de la plante au tableau ou mise à jour de ses informations
     if (!isEditing) { 
     plants.push(newPlant)
     } else {
@@ -407,6 +422,7 @@ plantForm.addEventListener("submit", function(event) {
     }
     }
     }
+    // Réinitialisation du formulaire après l'enregistrement
     plantForm.reset()
     plantId.value = ""
     // console.log(plants)
@@ -414,6 +430,7 @@ plantForm.addEventListener("submit", function(event) {
     plantModal.classList.add('hidden')
     plantModal.classList.remove('flex')
     plantForm.reset()
+    // Affichage du message correspondant à l'opération effectuée
     if (!isEditing) {
     successMessage.classList.remove('hidden')
     setTimeout(function() {
