@@ -36,6 +36,9 @@ async function loadPlants() {
             throw new Error("Erreur de chargement")
         }
         const data = await response.json()
+        // window.getPlants = function() {
+        // return plants
+        //  }
         plants = data
         displayPlants()
 
@@ -161,9 +164,10 @@ if (sortValue === 'quantity-desc') {
     continue
 }
     foundPlants++
-        // Création des éléments HTML de la carte de chaque plante
+        // Création des éléments HTML de la carte de chaque plante 
         const card = document.createElement('div')
         card.className = 'plant-card'
+        
 
         const image = document.createElement('img')
         image.src = sortedPlants[i].image
@@ -190,6 +194,7 @@ if (sortValue === 'quantity-desc') {
 
         const price = document.createElement('p')
         price.textContent = 'Prix : ' + sortedPlants[i].prix + ' DH'
+        price.classList.add("prix-carte")
 
         const modifier = document.createElement('button')
         modifier.textContent = 'Modifier'
@@ -443,3 +448,18 @@ plantForm.addEventListener("submit", function(event) {
     }, 3000)
 }
 })
+
+
+
+// Écris une fonction qui reçoit en paramètres le tableau des plantes (plants) et une catégorie (category), et qui retourne un nouveau tableau contenant uniquement les plantes de cette catégorie dont le nom (name) contient la lettre "a".
+function plante(plants,category){
+    let table = []
+    for(let i = 0 ; i < plants.length ; i++){
+      if(plants[i].nom.includes("a")){
+        table.push(plants[i].nom)
+      }
+    }
+}
+//appel la fonction
+plante()
+
